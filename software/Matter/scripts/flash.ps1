@@ -1,10 +1,12 @@
 param(
     [Parameter(Mandatory = $true)][string]$Port,
-    [string]$Out = (Join-Path $PSScriptRoot "..\out")
+    [string]$Out = ""
 )
 # Flasht die in WSL gebauten Binaries (software/Matter/out) per esptool von Windows aus.
 # Offsets kommen aus flasher_args.json (vom Build erzeugt).
 $ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+if (-not $Out) { $Out = Join-Path $root "..\out" }
 $args_json = Get-Content (Join-Path $Out "flasher_args.json") -Raw | ConvertFrom-Json
 $files = @()
 foreach ($p in $args_json.flash_files.PSObject.Properties) {
