@@ -10,6 +10,13 @@ if [ ! -f "$BUILD_DIR/.configured" ]; then
     idf.py -B "$BUILD_DIR" set-target esp32h2
     touch "$BUILD_DIR/.configured"
 fi
+# Matter software version (reported by the device, compared by the OTA requestor) comes from version.txt
+VER="$(tr -d ' \r\n' < "$HERE/../version.txt")"
+for kv in "CONFIG_DEVICE_SOFTWARE_VERSION_NUMBER=$VER" "CONFIG_DEVICE_SOFTWARE_VERSION_STRING=\"1.0.$VER\""; do
+    key="${kv%%=*}"
+    if grep -q "^$key=" sdkconfig 2>/dev/null; then sed -i "s|^$key=.*|$kv|" sdkconfig; else echo "$kv" >> sdkconfig; fi
+done
+echo "Firmware-Version: $VER (1.0.$VER)"
 idf.py -B "$BUILD_DIR" "${@:-build}"
 if [ "${1:-build}" = "build" ]; then
     OUT="$HERE/../out"

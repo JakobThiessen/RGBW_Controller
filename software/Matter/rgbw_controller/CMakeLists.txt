@@ -8,8 +8,12 @@ endif()
 # Only the button HAL (BOOT button, factory reset) is used from the device HAL.
 set(ENV{ESP_MATTER_DEVICE_PATH} $ENV{ESP_MATTER_PATH}/device_hal/device/esp32h2_devkit_c)
 
-set(PROJECT_VER "1.0")
-set(PROJECT_VER_NUMBER 1)
+# Single source of truth for the firmware version: ../version.txt (integer, bump for every OTA release)
+file(READ "${CMAKE_CURRENT_LIST_DIR}/../version.txt" FW_VERSION_NUMBER)
+string(STRIP "${FW_VERSION_NUMBER}" FW_VERSION_NUMBER)
+set(PROJECT_VER "1.0.${FW_VERSION_NUMBER}")
+set(PROJECT_VER_NUMBER ${FW_VERSION_NUMBER})
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/../version.txt")
 
 set(ESP_MATTER_PATH $ENV{ESP_MATTER_PATH})
 set(MATTER_SDK_PATH ${ESP_MATTER_PATH}/connectedhomeip/connectedhomeip)

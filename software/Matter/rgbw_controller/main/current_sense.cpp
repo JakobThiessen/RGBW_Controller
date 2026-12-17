@@ -220,7 +220,7 @@ void sample_task(void *)
 uint16_t current_sense_create_endpoint(void *node)
 {
     endpoint::electrical_sensor::config_t cfg;
-    cfg.power_topology.feature_flags = cluster::power_topology::feature::set_topology::get_id();
+    /* endpoint::electrical_sensor::create() already adds the node_topology feature */
     cfg.power_topology.delegate = &s_topology_delegate;
     cfg.electrical_power_measurement.feature_flags = cluster::electrical_power_measurement::feature::direct_current::get_id();
     endpoint_t *ep = endpoint::electrical_sensor::create((node_t *)node, &cfg, ENDPOINT_FLAG_NONE, nullptr);

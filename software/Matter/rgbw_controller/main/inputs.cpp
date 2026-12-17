@@ -4,6 +4,8 @@
 #include <algorithm>
 #include <esp_log.h>
 #include <esp_matter.h>
+#include <app/clusters/boolean-state-server/boolean-state-cluster.h>
+#include <data_model_provider/esp_matter_data_model_provider.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 
@@ -29,13 +31,22 @@ bool read_active(gpio_num_t pin)
 
 void report(Input &i)
 {
-    esp_matter_attr_val_t val = esp_matter_bool(i.stable);
-    attribute::update(i.endpoint, BooleanState::Id, BooleanState::Attributes::StateValue::Id, &val);
+    /* StateValue is managed internally (read-only) in esp-matter 1.5: use the cluster's own setter,
+     * which also emits the StateChange event. Needs the CHIP stack lock. */
+    lock::ScopedChipStackLock lock(portMAX_DELAY);
+    auto *srv = static_cast<chip::app::Clusters::BooleanStateCluster *>(
+        data_model::provider::get_instance().registry().Get(
+            chip::app::ConcreteClusterPath(i.endpoint, BooleanState::Id)));
+    if (!srv) {
+        ESP_LOGE(TAG, "BooleanState cluster not found on endpoint %u", i.endpoint);
+        return;
+    }
+    srv->SetStateValue(i.stable);
 }
 
 void task(void *)
 {
-    const int poll_ms = 5;
+    const int poll_ms = 10;
     const int need = std::max(1, CONFIG_RGBW_INPUT_DEBOUNCE_MS / poll_ms);
     while (true) {
         for (auto &i : in) {
@@ -55,7 +66,8 @@ void task(void *)
                 i.count = 1;
             }
         }
-        vTaskDelay(pdMS_TO_TICKS(poll_ms));
+        /* FreeRTOS tick may be 10 ms: never delay 0 ticks or the task starves IDLE */
+        vTaskDelay(std::max<TickType_t>(1, pdMS_TO_TICKS(poll_ms)));
     }
 }
 } // namespace
