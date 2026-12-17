@@ -1,0 +1,76 @@
+menu "RGBW Controller"
+
+    menu "PWM outputs"
+        config RGBW_PWM_FREQ_HZ
+            int "PWM frequency (Hz)"
+            default 2000
+            range 200 20000
+
+        config RGBW_PWM_INVERTED
+            bool "Invert PWM outputs"
+            default n
+            help
+                Enable if the gate drivers invert the signal. The board uses N-channel
+                low-side MOSFETs (IRFU3710) driven directly -> normally not inverted.
+
+        config RGBW_GAMMA_X100
+            int "Gamma correction x100 (100 = off)"
+            default 220
+            range 100 300
+
+        config RGBW_DEFAULT_ON
+            bool "Light is on after first boot"
+            default y
+    endmenu
+
+    menu "Digital inputs (IN1 / IN2)"
+        config RGBW_INPUT_ACTIVE_LEVEL
+            int "GPIO level that means 'input active' (0 or 1)"
+            default 1
+            range 0 1
+
+        config RGBW_INPUT_PULL_UP
+            bool "Enable internal pull-up"
+            default n
+
+        config RGBW_INPUT_PULL_DOWN
+            bool "Enable internal pull-down"
+            default n
+
+        config RGBW_INPUT_DEBOUNCE_MS
+            int "Debounce time (ms)"
+            default 30
+    endmenu
+
+    menu "Current measurement (INA186A1 on IO1)"
+        config RGBW_SHUNT_MILLIOHM
+            int "Shunt resistance (mOhm)"
+            default 10
+            help
+                R12 = PCS1206DR0100ET -> 10 mOhm.
+
+        config RGBW_INA_GAIN
+            int "INA186 gain (V/V)"
+            default 25
+            help
+                INA186A1 = 25, A2 = 50, A3 = 100, A4 = 200.
+
+        config RGBW_CURRENT_OFFSET_MV
+            int "Output offset at 0 A (mV)"
+            default 0
+            help
+                Subtracted from the measured voltage (zero-current offset of the INA/ADC).
+
+        config RGBW_CURRENT_SAMPLE_MS
+            int "Measurement interval (ms)"
+            default 500
+
+        config RGBW_CURRENT_DEADBAND_MA
+            int "Report deadband (mA)"
+            default 20
+            help
+                A new value is only reported to Matter if it differs by at least this much
+                from the last reported value.
+    endmenu
+
+endmenu

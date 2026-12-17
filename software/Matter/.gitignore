@@ -1,0 +1,6 @@
+out/
+rgbw_controller/sdkconfig
+rgbw_controller/sdkconfig.old
+rgbw_controller/managed_components/
+rgbw_controller/dependencies.lock
+factory/
