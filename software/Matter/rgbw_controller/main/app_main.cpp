@@ -92,6 +92,11 @@ extern "C" void app_main()
     light_config.color_control.color_mode = (uint8_t)ColorControl::ColorModeEnum::kColorTemperatureMireds;
     light_config.color_control.enhanced_color_mode = (uint8_t)ColorControl::ColorModeEnum::kColorTemperatureMireds;
     light_config.color_control_color_temperature.start_up_color_temperature_mireds = nullptr;
+    /* white LED range 2000 K .. 6500 K (500 .. 154 mireds) so controllers show a sensible slider */
+    light_config.color_control_color_temperature.color_temp_physical_min_mireds = 154;
+    light_config.color_control_color_temperature.color_temp_physical_max_mireds = 500;
+    light_config.color_control_color_temperature.couple_color_temp_to_level_min_mireds = 154;
+    light_config.color_control_color_temperature.color_temperature_mireds = 370;
     endpoint_t *ep = extended_color_light::create(node, &light_config, ENDPOINT_FLAG_NONE, nullptr);
     ABORT_APP_ON_FAILURE(ep != nullptr, ESP_LOGE(TAG, "Failed to create light endpoint"));
     s_light_ep = endpoint::get_id(ep);
