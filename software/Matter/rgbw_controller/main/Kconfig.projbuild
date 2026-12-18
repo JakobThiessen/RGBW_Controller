@@ -60,6 +60,22 @@ menu "RGBW Controller"
             default 0
             help
                 Subtracted from the measured voltage (zero-current offset of the INA/ADC).
+                Used as fixed value, or as fallback if the automatic measurement fails.
+
+        config RGBW_CURRENT_AUTO_OFFSET
+            bool "Measure the zero-current offset at every start"
+            default y
+            help
+                At boot, before the outputs are enabled, the ADC voltage is averaged for
+                about 0.4 s and used as zero-current offset.
+
+        config RGBW_CURRENT_AUTO_OFFSET_MAX_MV
+            int "Maximum plausible automatic offset (mV)"
+            default 300
+            depends on RGBW_CURRENT_AUTO_OFFSET
+            help
+                If the measured offset is larger (e.g. a load draws current at boot),
+                it is rejected and RGBW_CURRENT_OFFSET_MV is used instead.
 
         config RGBW_CURRENT_SAMPLE_MS
             int "Measurement interval (ms)"

@@ -77,6 +77,8 @@ extern "C" void app_main()
     nvs_flash_init();
 
     ABORT_APP_ON_FAILURE(rgbw_init() == ESP_OK, ESP_LOGE(TAG, "PWM init failed"));
+    /* all PWM outputs are still off here: measure the zero-current offset (~0.4 s) */
+    current_sense_calibrate_offset();
 
     node::config_t node_config;
     node_t *node = node::create(&node_config, app_attribute_update_cb, app_identification_cb);

@@ -8,6 +8,8 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <stdlib.h>
+#include <limits.h>
+#include <algorithm>
 
 #include <esp_matter.h>
 #include <esp_matter_endpoint.h>
@@ -139,9 +141,14 @@ uint16_t s_endpoint;
 adc_oneshot_unit_handle_t s_adc;
 adc_cali_handle_t s_cali;
 bool s_cali_ok;
+bool s_adc_ready;
+int s_offset_mv = CONFIG_RGBW_CURRENT_OFFSET_MV;
 
 esp_err_t adc_setup()
 {
+    if (s_adc_ready) {
+        return ESP_OK;
+    }
     adc_oneshot_unit_init_cfg_t ucfg = {};
     ucfg.unit_id = ADC_CURRENT_UNIT;
     esp_err_t err = adc_oneshot_new_unit(&ucfg, &s_adc);
@@ -162,6 +169,7 @@ esp_err_t adc_setup()
     cali.bitwidth = ADC_BITWIDTH_DEFAULT;
     s_cali_ok = (adc_cali_create_scheme_curve_fitting(&cali, &s_cali) == ESP_OK);
     ESP_LOGI(TAG, "ADC calibration %s", s_cali_ok ? "enabled" : "NOT available (using rough estimate)");
+    s_adc_ready = true;
     return ESP_OK;
 }
 
@@ -195,7 +203,7 @@ void sample_task(void *)
     while (true) {
         int mv = read_mv();
         if (mv >= 0) {
-            int mv_corr = mv - CONFIG_RGBW_CURRENT_OFFSET_MV;
+            int mv_corr = mv - s_offset_mv;
             if (mv_corr < 0) {
                 mv_corr = 0;
             }
@@ -247,6 +255,45 @@ static void init_cluster_work(intptr_t)
         return;
     }
     xTaskCreate(sample_task, "current", 4096, nullptr, 3, nullptr);
+}
+
+esp_err_t current_sense_calibrate_offset(void)
+{
+    esp_err_t err = adc_setup();
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "ADC setup failed: %s", esp_err_to_name(err));
+        return err;
+    }
+#if CONFIG_RGBW_CURRENT_AUTO_OFFSET
+    /* ~0.4 s: 12 averages of 32 samples; the first one is dropped (ADC settling) */
+    int sum = 0, n = 0, lo = INT_MAX, hi = INT_MIN;
+    for (int i = 0; i < 13; i++) {
+        int mv = read_mv();
+        vTaskDelay(pdMS_TO_TICKS(30));
+        if (i == 0 || mv < 0) {
+            continue;
+        }
+        sum += mv;
+        n++;
+        lo = std::min(lo, mv);
+        hi = std::max(hi, mv);
+    }
+    if (n == 0) {
+        ESP_LOGW(TAG, "offset measurement failed, using fixed %d mV", CONFIG_RGBW_CURRENT_OFFSET_MV);
+        return ESP_OK;
+    }
+    int offset = sum / n;
+    if (offset > CONFIG_RGBW_CURRENT_AUTO_OFFSET_MAX_MV) {
+        ESP_LOGW(TAG, "offset %d mV too large (max %d), using fixed %d mV", offset,
+                 CONFIG_RGBW_CURRENT_AUTO_OFFSET_MAX_MV, CONFIG_RGBW_CURRENT_OFFSET_MV);
+        return ESP_OK;
+    }
+    s_offset_mv = offset;
+    ESP_LOGI(TAG, "zero-current offset: %d mV (spread %d..%d mV, %d samples)", offset, lo, hi, n);
+#else
+    ESP_LOGI(TAG, "fixed zero-current offset: %d mV", s_offset_mv);
+#endif
+    return ESP_OK;
 }
 
 esp_err_t current_sense_start(uint16_t endpoint_id)
