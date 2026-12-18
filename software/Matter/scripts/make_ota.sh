@@ -3,12 +3,12 @@
 # Aufruf in WSL:  ./scripts/make_ota.sh [--bump]
 #   --bump   erhoeht zuerst version.txt um 1 (Pflicht fuer jedes neue Update: Version muss groesser sein
 #            als die auf dem Geraet laufende)
-# Ergebnis: out/rgbw_controller_v<N>.ota   (VID 0xFFF1, PID 0x8000 wie in der Factory-Partition)
+# Ergebnis: out/rgbw_controller_v<N>.ota   (VID 0xFFF2, PID 0x8001 wie in der Factory-Partition)
 set -e
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$HERE/.."
-VID=0xFFF1
-PID=0x8000
+VID=0xFFF2
+PID=0x8001
 if [ "${1:-}" = "--bump" ]; then
     echo $(( $(tr -d ' \r\n' < "$ROOT/version.txt") + 1 )) > "$ROOT/version.txt"
 fi

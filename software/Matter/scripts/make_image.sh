@@ -7,7 +7,7 @@ set -e
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="$HERE/../out"
 PY="$HOME/.espressif/python_env/idf5.5_py3.12_env/bin/python"
-FAC_BASE="$HERE/../factory/fff1_8000"
+FAC_BASE="$HERE/../factory/fff2_8001"
 UUID="${1:-}"
 if [ -z "$UUID" ] && [ -d "$FAC_BASE" ]; then
     UUID="$(ls -t "$FAC_BASE" | while read -r d; do [ -f "$FAC_BASE/$d/$d-partition.bin" ] && echo "$d" && break; done)"

@@ -1,10 +1,10 @@
 param(
     [Parameter(Mandatory = $true)][string]$Port,
-    [string]$Uuid   # Ordnername unter factory\fff1_8000\ ; Standard: neuester
+    [string]$Uuid   # Ordnername unter factory\fff2_8001\ ; Standard: neuester
 )
 # Schreibt die Factory-Partition (0x3E0000, Partition "fctry") auf den ESP32-H2.
 $ErrorActionPreference = "Stop"
-$base = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..\factory\fff1_8000"
+$base = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..\factory\fff2_8001"
 if (-not $Uuid) {
     $Uuid = (Get-ChildItem $base -Directory | Where-Object { Test-Path "$($_.FullName)\$($_.Name)-partition.bin" } |
              Sort-Object LastWriteTime -Descending | Select-Object -First 1).Name
