@@ -57,10 +57,10 @@ cd /mnt/d/Proj/RGBW_Controller/software/Matter
 ## Factory-Daten (eigener QR-Code pro Gerät)
 
 ```bash
-./scripts/gen_factory.sh 1   # erzeugt factory/fff2_8001/<uuid>/ mit Partition, QR-PNG und Codes
+./scripts/gen_factory.sh 1   # erzeugt factory/fff2_8302/<uuid>/ mit Partition, QR-PNG und Codes
 ```
 
-Pro Gerät: eigener Passcode + Discriminator, DAC (aus dem Test-PAI des SDK, VID 0xFFF2/PID 0x8001, nicht zertifiziert).
+Pro Gerät: eigener Passcode + Discriminator, DAC (aus dem Test-PAI des SDK, VID 0xFFF2/PID 0x8302, nicht zertifiziert).
 Der Ordner `factory/` enthält private Schlüssel und ist per `.gitignore` ausgeschlossen. Die Firmware liest die Daten
 aus der Partition `fctry` (0x3E0000).
 
@@ -92,7 +92,7 @@ Download-Modus kommt: BOOT (IO9) gedrückt halten und kurz Reset/USB neu stecken
 Kein Wi-Fi: Das Gerät kommt per **BLE** ins Commissioning und tritt dann einem **Thread-Netzwerk** bei
 (Thread Border Router nötig, z. B. Apple TV/HomePod, Google Nest Hub, SkyConnect/HA OTBR).
 Ohne Factory-Partition gilt der Test-Code 20202021 / Discriminator 3840; mit `gen_factory.sh` hat jedes Gerät eigene Codes (QR-PNG im Factory-Ordner).
-Test-VID/PID `0xFFF2/0x8001`; für den Produktiveinsatz wären eigene, zertifizierte Attestation-Daten nötig.
+Test-VID/PID `0xFFF2/0x8302`; für den Produktiveinsatz wären eigene, zertifizierte Attestation-Daten nötig.
 
 ## Dateien
 

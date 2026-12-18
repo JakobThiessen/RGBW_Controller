@@ -16,8 +16,8 @@ for kv in "CONFIG_DEVICE_SOFTWARE_VERSION_NUMBER=$VER" "CONFIG_DEVICE_SOFTWARE_V
     key="${kv%%=*}"
     if grep -q "^$key=" sdkconfig 2>/dev/null; then sed -i "s|^$key=.*|$kv|" sdkconfig; else echo "$kv" >> sdkconfig; fi
 done
-# Test VID/PID must match the test CD (Chip-Test-CD-FFF2-8001) used in the factory partition
-for kv in "CONFIG_DEVICE_VENDOR_ID=0xFFF2" "CONFIG_DEVICE_PRODUCT_ID=0x8001"; do
+# Test VID/PID must match the test CD (eigenes CD (selbst signiert mit dem Test-Signing-Key des SDK)) used in the factory partition
+for kv in "CONFIG_DEVICE_VENDOR_ID=0xFFF2" "CONFIG_DEVICE_PRODUCT_ID=0x8302"; do
     key="${kv%%=*}"
     if grep -q "^$key=" sdkconfig 2>/dev/null; then sed -i "s|^$key=.*|$kv|" sdkconfig; else echo "$kv" >> sdkconfig; fi
 done
