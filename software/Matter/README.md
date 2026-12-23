@@ -15,6 +15,7 @@ Build-Verzeichnis in WSL (`~/esp/...`).
 | Eingang 1 | `IN_1_PIN` | IO5 | digital |
 | Eingang 2 | `IN_2_PIN` | IO4 | digital |
 | Strommessung | `ADC_CH0` | IO1 (ADC1_CH0) | INA186A1 (Gain 25) + 10 mΩ Shunt → 0,25 V/A, Vollausschlag ≈ 10 A |
+| Versorgungsspannung | – | IO3 (ADC1_CH2) | Teiler 91 k (oben) / 10 k (unten), messbar bis ≈ 28 V; 100 nF am Pin empfohlen |
 | BOOT-Taster | – | IO9 | kurz = Licht an/aus, 5 s = Factory Reset |
 
 Änderungen an Pins: `rgbw_controller/main/board_pins.h`.
@@ -27,10 +28,18 @@ Build-Verzeichnis in WSL (`~/esp/...`).
 | 1 | Extended Color Light | An/Aus, Helligkeit, Farbe (HS/XY), Farbtemperatur. RGB-Anteil wird per „White Extraction" auf den W-Kanal gelegt; reine Farbtemperatur → nur W-Kanal |
 | 2 | Contact Sensor | Eingang IN1 (entprellt, `StateValue = true` wenn Eingang aktiv) |
 | 3 | Contact Sensor | Eingang IN2 |
-| 4 | Electrical Sensor | Electrical Power Measurement, `ActiveCurrent` in mA (DC) |
+| 4 | Electrical Sensor | `ActiveCurrent`, `Voltage`, `ActivePower` (DC) und `CumulativeEnergyImported` (Verbrauchszähler) |
+| 5 | On/Off Plug-in Unit | Thread-Rolle: an = Router, aus = End Device (Standard, `CONFIG_RGBW_THREAD_ROUTER`). Wirkt sofort und bleibt gespeichert |
+| 6 | On/Off Plug-in Unit | Neustart: Einschalten startet das Gerät neu, der Schalter springt zurück |
+
+In Home Assistant heißen die beiden Schalter zunächst „Schalter (5)“ und „Schalter (6)“ und können dort umbenannt werden.
+
+Strom-Nullpunkt: wird bei jedem Start gemessen, solange die LEDs aus sind (`CONFIG_RGBW_CURRENT_AUTO_OFFSET`).
+Der Verbrauchszähler wird alle 10 Minuten (`CONFIG_RGBW_ENERGY_SAVE_MIN`) und vor jedem Software-Neustart im NVS
+gespeichert; bei Stromausfall fehlen höchstens die letzten 10 Minuten.
 
 Konfigurierbar über `idf.py menuconfig` → *RGBW Controller* (PWM-Frequenz, Gamma, Invertierung,
-aktiver Pegel/Pull-Up der Eingänge, Shunt/Gain/Offset, Reporting-Deadband).
+aktiver Pegel/Pull-Up der Eingänge, Shunt/Gain/Offset, Spannungsteiler, Thread-Rolle, Reporting-Deadband).
 
 > Annahme: „2 Pins, die über Eingang gesteuert werden" = zwei digitale Eingänge, deren Zustand in Matter
 > gemeldet wird. Standard: aktiver Pegel = HIGH, kein interner Pull (`CONFIG_RGBW_INPUT_ACTIVE_LEVEL`).
@@ -100,6 +109,7 @@ Test-VID/PID `0xFFF2/0x8302`; für den Produktiveinsatz wären eigene, zertifizi
   - `main/app_main.cpp` – Node, Endpoints, Thread/Matter-Start
   - `main/rgbw_driver.*` – LEDC-PWM, Farbumrechnung (HSV/XY/CT → R,G,B,W), Gamma
   - `main/inputs.*` – IN1/IN2 Entprellung + Matter-Update
-  - `main/current_sense.*` – ADC (kalibriert), INA186 → mA, Electrical-Power-Measurement-Delegate
+  - `main/current_sense.*` – ADC (kalibriert), INA186 → mA, Spannung, Leistung, Energiezähler
+  - `main/system_ctrl.*` – Schalter für Thread-Rolle und Neustart
   - `main/app_driver.cpp` – Attribut-Callback, BOOT-Taster
 - `scripts/` – `env.sh`, `build.sh`, `gen_sdkconfig.sh`, `flash.ps1`

@@ -5,7 +5,9 @@
  *   1  Extended Color Light (R/G/B/W PWM)
  *   2  Contact Sensor  (digital input IN1)
  *   3  Contact Sensor  (digital input IN2)
- *   4  Electrical Sensor (load current via INA186 on ADC)
+ *   4  Electrical Sensor (current, supply voltage, power, energy)
+ *   5  On/Off Plug-in Unit "Thread role" (on = router, off = full end device)
+ *   6  On/Off Plug-in Unit "Reboot"
  */
 #include <esp_err.h>
 #include <esp_log.h>
@@ -23,6 +25,7 @@
 #include "rgbw_driver.h"
 #include "inputs.h"
 #include "current_sense.h"
+#include "system_ctrl.h"
 
 static const char *TAG = "app_main";
 
@@ -67,6 +70,9 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
                                          uint32_t attribute_id, esp_matter_attr_val_t *val, void *priv_data)
 {
     if (type == PRE_UPDATE) {
+        if (system_ctrl_attribute_update(endpoint_id, cluster_id, attribute_id, val)) {
+            return ESP_OK;
+        }
         return app_driver_attribute_update(endpoint_id, s_light_ep, cluster_id, attribute_id, val);
     }
     return ESP_OK;
@@ -122,6 +128,9 @@ extern "C" void app_main()
     s_current_ep = current_sense_create_endpoint(node);
     ABORT_APP_ON_FAILURE(s_current_ep != 0, ESP_LOGE(TAG, "Failed to create electrical sensor endpoint"));
 
+    /* --- Endpoints 5/6: Thread role switch and reboot switch --- */
+    ABORT_APP_ON_FAILURE(system_ctrl_create_endpoints(node) == ESP_OK, ESP_LOGE(TAG, "Failed to create system control endpoints"));
+
     ESP_LOGI(TAG, "Endpoints: light=%u in1=%u in2=%u current=%u", s_light_ep, s_in1_ep, s_in2_ep, s_current_ep);
 
 #if CHIP_DEVICE_CONFIG_ENABLE_THREAD
@@ -136,6 +145,7 @@ extern "C" void app_main()
     esp_err_t err = esp_matter::start(app_event_cb);
     ABORT_APP_ON_FAILURE(err == ESP_OK, ESP_LOGE(TAG, "Failed to start Matter, err:%d", err));
 
+    system_ctrl_start();
     app_driver_light_set_defaults(s_light_ep);
     app_driver_button_init(s_light_ep);
     inputs_start(s_in1_ep, s_in2_ep);

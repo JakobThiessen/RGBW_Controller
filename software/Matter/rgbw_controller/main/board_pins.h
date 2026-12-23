@@ -21,3 +21,7 @@
 #define PIN_ADC_CURRENT   GPIO_NUM_1
 #define ADC_CURRENT_UNIT  ADC_UNIT_1
 #define ADC_CURRENT_CH    ADC_CHANNEL_0
+
+/* supply voltage: divider on IO3 = ADC1_CH2 (strapping pin, only sampled at reset) */
+#define PIN_ADC_VIN       GPIO_NUM_3
+#define ADC_VIN_CH        ADC_CHANNEL_2

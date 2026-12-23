@@ -89,4 +89,34 @@ menu "RGBW Controller"
                 from the last reported value.
     endmenu
 
+    menu "Supply voltage measurement (ADC1_CH2 = IO3)"
+        config RGBW_VIN_R_TOP_OHM
+            int "Divider upper resistor (ohm)"
+            default 91000
+
+        config RGBW_VIN_R_BOTTOM_OHM
+            int "Divider lower resistor (ohm)"
+            default 10000
+
+        config RGBW_VIN_DEADBAND_MV
+            int "Report deadband (mV)"
+            default 100
+
+        config RGBW_ENERGY_SAVE_MIN
+            int "Save the energy counter to flash every N minutes"
+            default 10
+            help
+                The cumulative energy counter survives power loss, except for the last N minutes.
+    endmenu
+
+    menu "Thread role"
+        config RGBW_THREAD_ROUTER
+            bool "Start as Thread router (default for a fresh device)"
+            default n
+            help
+                Off: full end device (stays out of the routing mesh, best for devices that are
+                often switched off). On: router. The role can be changed at runtime with the
+                "Thread-Router" switch of the device; the choice is stored and applied at every start.
+    endmenu
+
 endmenu
