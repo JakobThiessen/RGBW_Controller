@@ -3258,6 +3258,12 @@
 		(uuid "6b0dc03c-775e-479e-9379-46dfce84beee")
 	)
 	(junction
+		(at 273.05 195.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "73263a90-25a3-4cc9-95a6-06361f1417eb")
+	)
+	(junction
 		(at 85.09 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3677,6 +3683,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 195.58) (xy 320.04 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "207be879-192a-467c-b65b-c2ef73f598cc")
+	)
+	(wire
+		(pts
 			(xy 149.86 153.67) (xy 149.86 63.5)
 		)
 		(stroke
@@ -4017,7 +4033,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 195.58) (xy 320.04 195.58)
+			(xy 266.7 195.58) (xy 273.05 195.58)
 		)
 		(stroke
 			(width 0)
@@ -4117,6 +4133,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 195.58) (xy 273.05 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64139015-bb19-452c-b0cc-dbb6cab074a1")
+	)
+	(wire
+		(pts
 			(xy 66.04 99.06) (xy 66.04 116.84)
 		)
 		(stroke
@@ -4134,6 +4160,16 @@
 			(type solid)
 		)
 		(uuid "6546bf56-3455-409d-98aa-5f83e5a0afcc")
+	)
+	(wire
+		(pts
+			(xy 259.08 195.58) (xy 266.7 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "654edfcb-4b4f-4e02-8c21-9449c3d0342d")
 	)
 	(wire
 		(pts
@@ -4364,6 +4400,16 @@
 			(type solid)
 		)
 		(uuid "7bffa2f2-9d63-42f3-b733-d88c926d7453")
+	)
+	(wire
+		(pts
+			(xy 259.08 199.39) (xy 259.08 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cba73eb-b450-4193-8094-1ae757db2668")
 	)
 	(wire
 		(pts
@@ -4637,6 +4683,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 213.36) (xy 259.08 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6404db8-59ce-4fd1-b631-b304eb936881")
+	)
+	(wire
+		(pts
 			(xy 304.8 200.66) (xy 320.04 200.66)
 		)
 		(stroke
@@ -4644,6 +4700,16 @@
 			(type solid)
 		)
 		(uuid "b6ada920-0f16-4d32-b367-85803bf17337")
+	)
+	(wire
+		(pts
+			(xy 273.05 207.01) (xy 273.05 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b74b6cff-795c-41b0-aca3-0d715b85027d")
 	)
 	(wire
 		(pts
@@ -5532,6 +5598,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 259.08 203.2 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "06b93611-6266-4858-bfd3-cab848e119d5")
+		(property "Reference" "C10"
+			(at 255.27 201.9299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 255.27 204.4699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 258.1148 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 259.08 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "15b0ef54-759d-46b8-9d54-4887683dfc8b")
+		)
+		(pin "1"
+			(uuid "aa274e1e-3081-437a-92f5-2a506ff5df65")
+		)
+		(instances
+			(project "main"
+				(path "/1c4591ba-d511-45d6-bf44-c86ea9f341d3"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "my_FET:BSZ150N10LS3 G")
 		(at 102.87 120.65 0)
 		(mirror y)
@@ -6024,6 +6172,90 @@
 		)
 	)
 	(symbol
+		(lib_id "Diode:BZX84Cxx")
+		(at 273.05 203.2 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1457a223-d8f0-47d6-b847-b12847678fe7")
+		(property "Reference" "D3"
+			(at 275.59 201.9299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BZX84C3V6"
+			(at 276.86 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 273.05 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://diotec.com/tl_files/diotec/files/pdf/datasheets/bzx84c2v4.pdf"
+			(at 273.05 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "300mW Zener Diode, SOT-23"
+			(at 273.05 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d5be9603-2bd9-4ac8-b4fb-d19474aa1cd1")
+		)
+		(pin "2"
+			(uuid "04a16fc0-9817-4e1e-ba80-33f1ebb08ca8")
+		)
+		(pin "3"
+			(uuid "2a8d36b8-a3d8-4df4-8bf3-e95b4deef076")
+		)
+		(instances
+			(project "main"
+				(path "/1c4591ba-d511-45d6-bf44-c86ea9f341d3"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 266.7 203.2 180)
 		(unit 1)
@@ -6494,6 +6726,84 @@
 			(project "main"
 				(path "/1c4591ba-d511-45d6-bf44-c86ea9f341d3"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "main-eagle-import:GND")
+		(at 259.08 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "29e00bb0-bca4-47f1-b5ea-240bc36e4363")
+		(property "Reference" "#GND031"
+			(at 259.08 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 256.54 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 259.08 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 259.08 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "02b1ec78-da06-4f4b-a4bc-ff83fbaef87f")
+		)
+		(instances
+			(project "main"
+				(path "/1c4591ba-d511-45d6-bf44-c86ea9f341d3"
+					(reference "#GND031")
 					(unit 1)
 				)
 			)
@@ -7524,6 +7834,84 @@
 			(project "main"
 				(path "/1c4591ba-d511-45d6-bf44-c86ea9f341d3"
 					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "main-eagle-import:GND")
+		(at 273.05 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "594b4b69-c98d-4614-8848-fc080acb0706")
+		(property "Reference" "#GND017"
+			(at 273.05 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 270.51 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 273.05 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 273.05 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 273.05 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa7e4a10-9c84-4580-b26b-71a0e441b260")
+		)
+		(instances
+			(project "main"
+				(path "/1c4591ba-d511-45d6-bf44-c86ea9f341d3"
+					(reference "#GND017")
 					(unit 1)
 				)
 			)
