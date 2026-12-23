@@ -1,4 +1,5 @@
 #include "system_ctrl.h"
+#include "status_led.h"
 
 #include <esp_log.h>
 #include <esp_system.h>
@@ -79,11 +80,12 @@ void system_ctrl_start(void)
 {
     attribute_t *a = attribute::get(s_role_ep, OnOff::Id, OnOff::Attributes::OnOff::Id);
     esp_matter_attr_val_t v = esp_matter_invalid(nullptr);
+    bool router = kDefaultRouter;
     if (a && attribute::get_val(a, &v) == ESP_OK && v.type == ESP_MATTER_VAL_TYPE_BOOLEAN) {
-        apply_role(v.val.b);
-    } else {
-        apply_role(kDefaultRouter);
+        router = v.val.b;
     }
+    apply_role(router);
+    status_led_show_role(router);
 }
 
 bool system_ctrl_attribute_update(uint16_t endpoint_id, uint32_t cluster_id, uint32_t attribute_id,

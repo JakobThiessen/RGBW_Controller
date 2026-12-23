@@ -34,6 +34,9 @@ Build-Verzeichnis in WSL (`~/esp/...`).
 
 In Home Assistant heißen die beiden Schalter zunächst „Schalter (5)“ und „Schalter (6)“ und können dort umbenannt werden.
 
+Status-LED: Nach dem Start blinken die LEDs des SuperMini 5 s lang blau und zeigen die Thread-Rolle:
+langsam (1 Hz) = End Device, schnell (5 Hz) = Router.
+
 Strom-Nullpunkt: wird bei jedem Start gemessen, solange die LEDs aus sind (`CONFIG_RGBW_CURRENT_AUTO_OFFSET`).
 Der Verbrauchszähler wird alle 10 Minuten (`CONFIG_RGBW_ENERGY_SAVE_MIN`) und vor jedem Software-Neustart im NVS
 gespeichert; bei Stromausfall fehlen höchstens die letzten 10 Minuten.
@@ -110,6 +113,7 @@ Test-VID/PID `0xFFF2/0x8302`; für den Produktiveinsatz wären eigene, zertifizi
   - `main/rgbw_driver.*` – LEDC-PWM, Farbumrechnung (HSV/XY/CT → R,G,B,W), Gamma
   - `main/inputs.*` – IN1/IN2 Entprellung + Matter-Update
   - `main/current_sense.*` – ADC (kalibriert), INA186 → mA, Spannung, Leistung, Energiezähler
+  - `main/status_led.*` – Boot-Anzeige der Thread-Rolle
   - `main/system_ctrl.*` – Schalter für Thread-Rolle und Neustart
   - `main/app_driver.cpp` – Attribut-Callback, BOOT-Taster
 - `scripts/` – `env.sh`, `build.sh`, `gen_sdkconfig.sh`, `flash.ps1`
