@@ -43,6 +43,8 @@ Intern: IO1 misst den Strom, der BOOT-Taster (IO9) schaltet kurz gedrückt das L
 
 ## Home Assistant
 
+<img src="pict/ha_kachel.png" width="420" alt="RGBW Controller in Home Assistant">
+
 Die wichtigsten Entitäten (Namen wie nach dem Einbinden):
 
 | Entität | Funktion |
