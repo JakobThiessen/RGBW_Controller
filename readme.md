@@ -67,7 +67,7 @@ Pinbelegung, Matter-Endpoints, Bauen und Flashen: [Firmware-Dokumentation](softw
 
 | Ordner | Inhalt |
 |---|---|
-| [hardware/RGBW_MatterThread](hardware/RGBW_MatterThread) | Aktuelles Design (KiCad 10): Projekt, [Schaltplan als PDF](hardware/RGBW_MatterThread/main.pdf), STEP-Modell |
+| [hardware/RGBW_MatterThread](hardware/RGBW_MatterThread) | Aktuelles Design (KiCad 10): Projekt, [Schaltplan als PDF](hardware/RGBW_MatterThread/main.pdf), [Gerber-Daten](hardware/RGBW_MatterThread/gerber.zip), STEP-Modell |
 | [hardware/eagle](hardware/eagle) | Frühere Versionen (Eagle) |
 | [software/Matter](software/Matter) | Firmware (ESP-IDF, esp-matter) |
 | [pict](pict) | Bilder des aktuellen Designs |

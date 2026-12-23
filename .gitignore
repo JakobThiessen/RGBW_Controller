@@ -25,3 +25,6 @@ hardware/KiCad/
 
 # --- PlatformIO Build-Dateien ---
 .pio/
+
+# --- Gerber: nur die ZIP-Datei einchecken ---
+gerber/
