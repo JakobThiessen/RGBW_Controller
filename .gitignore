@@ -1,0 +1,27 @@
+# --- KiCad: lokale und automatisch erzeugte Dateien ---
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*
+*.lck
+*-bak
+*.bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+*-save.pro
+*-save.kicad_pcb
+
+# --- Bauteilmodelle von SnapMagic (Lizenz verbietet die Weitergabe) ---
+hardware/**/1727078.stp
+hardware/**/lib/1727078/
+
+# --- Archive, Arbeitskopien und alte Stände ---
+*.7z
+hardware/ToDo/
+hardware/eagle/old/
+# Zwischenschritt des Eagle-Imports (alte Version)
+hardware/KiCad/
+
+# --- PlatformIO Build-Dateien ---
+.pio/
