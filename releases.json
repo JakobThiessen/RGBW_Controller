@@ -1,0 +1,25 @@
+{
+  "2026-12-25": [
+    {
+      "assets": [
+        {
+          "downloads": 0,
+          "name": "rgbw_controller_gerber.zip"
+        },
+        {
+          "downloads": 0,
+          "name": "rgbw_controller_v1.0.3.ota"
+        },
+        {
+          "downloads": 0,
+          "name": "rgbw_controller_v1.0.3_full.bin"
+        },
+        {
+          "downloads": 0,
+          "name": "rgbw_controller_v1.0.3_parts.zip"
+        }
+      ],
+      "tag": "v1.0.3"
+    }
+  ]
+}
