@@ -103,7 +103,9 @@ Download-Modus kommt: BOOT (IO9) gedrückt halten und kurz Reset/USB neu stecken
 
 Kein Wi-Fi: Das Gerät kommt per **BLE** ins Commissioning und tritt dann einem **Thread-Netzwerk** bei
 (Thread Border Router nötig, z. B. Apple TV/HomePod, Google Nest Hub, SkyConnect/HA OTBR).
-Ohne Factory-Partition gilt der Test-Code 20202021 / Discriminator 3840; mit `gen_factory.sh` hat jedes Gerät eigene Codes (QR-PNG im Factory-Ordner).
+Ohne Factory-Partition lässt sich das Gerät nicht koppeln: Passcode, Discriminator und Zertifikate kommen aus `fctry`.
+Mit `gen_factory.sh` hat jedes Gerät eigene Codes (QR-PNG im Factory-Ordner). Die
+[Releases](https://github.com/JakobThiessen/RGBW_Controller/releases) enthalten zusätzlich eine öffentliche Factory-Datei samt QR-Code.
 Test-VID/PID `0xFFF2/0x8302`; für den Produktiveinsatz wären eigene, zertifizierte Attestation-Daten nötig.
 
 ## Dateien
