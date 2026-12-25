@@ -1,5 +1,19 @@
 # RGBW Controller
 
+<p align="center">
+  <a href="https://x.com/JakobThiessen"><img src="https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://www.linkedin.com/in/jakob-thie%C3%9Fen-06369038a"><img src="https://img.shields.io/badge/LinkedIn-Profile-blue?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="https://github.com/JakobThiessen/RGBW_Controller/releases/latest"><img src="https://img.shields.io/github/v/release/JakobThiessen/RGBW_Controller?sort=semver&label=release&style=for-the-badge" alt="Release"></a>
+  <a href="https://github.com/JakobThiessen/RGBW_Controller/releases"><img src="https://img.shields.io/github/downloads/JakobThiessen/RGBW_Controller/total?style=for-the-badge" alt="Downloads"></a>
+  <a href="https://github.com/JakobThiessen/RGBW_Controller"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJakobThiessen%2FRGBW_Controller%2Ftraffic-data%2Fbadge-clones.json&style=for-the-badge" alt="Clones"></a>
+  <a href="https://github.com/JakobThiessen/RGBW_Controller/commits/master"><img src="https://img.shields.io/github/last-commit/JakobThiessen/RGBW_Controller?style=for-the-badge" alt="Last commit"></a>
+  <a href="https://github.com/JakobThiessen/RGBW_Controller/stargazers"><img src="https://img.shields.io/github/stars/JakobThiessen/RGBW_Controller?style=for-the-badge" alt="Stars"></a>
+  <a href="https://github.com/JakobThiessen/RGBW_Controller/issues"><img src="https://img.shields.io/github/issues/JakobThiessen/RGBW_Controller?style=for-the-badge" alt="Issues"></a>
+  <img src="https://img.shields.io/badge/Platform-ESP32--H2-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-H2">
+  <img src="https://img.shields.io/badge/Matter-over%20Thread-6E56CF?style=for-the-badge" alt="Matter over Thread">
+  <a href="hardware/RGBW_MatterThread"><img src="https://img.shields.io/badge/KiCad-10-314CB0?style=for-the-badge&logo=kicad&logoColor=white" alt="KiCad 10"></a>
+</p>
+
 RGBW-LED-Controller mit **Matter over Thread** auf Basis eines ESP32-H2-SuperMini.
 
 | Oberseite | Unterseite |
