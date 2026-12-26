@@ -21,5 +21,65 @@
       ],
       "tag": "v1.0.3"
     }
+  ],
+  "2026-12-26": [
+    {
+      "assets": [
+        {
+          "downloads": 0,
+          "name": "rgbw_controller_gerber.zip"
+        },
+        {
+          "downloads": 1,
+          "name": "rgbw_controller_v1.0.4.ota"
+        },
+        {
+          "downloads": 1,
+          "name": "rgbw_controller_v1.0.4_factory.bin"
+        },
+        {
+          "downloads": 1,
+          "name": "rgbw_controller_v1.0.4_full.bin"
+        },
+        {
+          "downloads": 1,
+          "name": "rgbw_controller_v1.0.4_parts.zip"
+        },
+        {
+          "downloads": 2,
+          "name": "rgbw_controller_v1.0.4_qr.png"
+        }
+      ],
+      "tag": "v1.0.4"
+    },
+    {
+      "assets": [
+        {
+          "downloads": 2,
+          "name": "rgbw_controller_gerber.zip"
+        },
+        {
+          "downloads": 1,
+          "name": "rgbw_controller_v1.0.3.ota"
+        },
+        {
+          "downloads": 0,
+          "name": "rgbw_controller_v1.0.3_factory.bin"
+        },
+        {
+          "downloads": 2,
+          "name": "rgbw_controller_v1.0.3_full.bin"
+        },
+        {
+          "downloads": 2,
+          "name": "rgbw_controller_v1.0.3_parts.zip"
+        },
+        {
+          "downloads": 4,
+          "name": "rgbw_controller_v1.0.3_qr.png"
+        }
+      ],
+      "tag": "v1.0.3"
+    }
   ]
 }
