@@ -1,8 +1,8 @@
 # Traffic history
 
-Updated: 2026-12-30 10:45 UTC
+Updated: 2026-12-31 10:55 UTC
 
-- **Clones** since 2026-12-11: 280 total, 139 sum of daily uniques
+- **Clones** since 2026-12-11: 287 total, 144 sum of daily uniques
 - **Views** since 2026-12-11: 47 total, 7 sum of daily uniques
 
 ## Release downloads (latest snapshot)
@@ -26,6 +26,7 @@ Updated: 2026-12-30 10:45 UTC
 
 | Date | Clones | Unique |
 |---|---|---|
+| 2026-12-30 | 7 | 5 |
 | 2026-12-29 | 14 | 8 |
 | 2026-12-28 | 15 | 10 |
 | 2026-12-27 | 15 | 10 |
